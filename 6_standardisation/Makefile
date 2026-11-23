@@ -3,7 +3,7 @@
 .PHONY: init sync test lint format typecheck check
 
 init:
-	uv sync && \
+	uv sync
 	uv run pre-commit install
 
 sync:  # приводит окружение в соответствие с pyproject.toml и uv.lock
