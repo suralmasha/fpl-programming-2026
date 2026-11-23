@@ -18,3 +18,7 @@
 - [4_dependency_management/](4_dependency_management/) - uv, Poetry, зависимости и pyproject.toml.
 - [5_configuration/](5_configuration/) - конфигурация через os.environ и Pydantic.
 - [6_standardisation/](6_standardisation/) - Makefile, pre-commit и нечистый код для демонстрации линтеров и форматтеров.
+- [7_packaging/](7_packaging/) - сборка и публикация пакетов с uv, Poetry и setuptools.
+- [8_asymptotic_complexity/](8_asymptotic_complexity/) - оценка сложности алгоритмов, поиск дубликатов и сокращенное вычисление логических выражений.
+- [9_dunder_methods/](9_dunder_methods/) - магические методы для сложения, сравнения, проверки вхождения и определения длины коллекции.
+- [10_code_design/](10_code_design/) - миксины, декораторы, контекстные менеджеры, Dependency Injection и логирование.
