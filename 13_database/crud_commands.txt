@@ -1,0 +1,22 @@
+Команды для bash или zsh. Сначала запустите приложение:
+uvicorn texts_crud:app --reload
+
+Создайте запись и запомните id из ответа:
+curl -i -X POST http://127.0.0.1:8000/texts -H 'Content-Type: application/json' -d '{"text":"Первый текст"}'
+
+В следующих командах замените ID.
+
+Получите запись:
+curl -i http://127.0.0.1:8000/texts/ID
+
+Измените запись:
+curl -i -X PATCH http://127.0.0.1:8000/texts/ID -H 'Content-Type: application/json' -d '{"text":"Новый текст"}'
+
+Удалите запись:
+curl -i -X DELETE http://127.0.0.1:8000/texts/ID
+
+Проверьте, что удаленная запись не найдена:
+curl -i http://127.0.0.1:8000/texts/ID
+
+Проверьте ошибку валидации для нечислового id:
+curl -i http://127.0.0.1:8000/texts/abc

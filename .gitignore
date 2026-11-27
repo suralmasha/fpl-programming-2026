@@ -14,3 +14,4 @@ build/
 *.egg-info/
 
 *_DONE.py
+*_DONE.txt
