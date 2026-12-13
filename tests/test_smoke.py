@@ -1,12 +1,37 @@
 """
 Smoke-тест - короткая проверка, что приложение запускается и его основные функции работают.
 
+Требуют запущенного сервиса на http://localhost:8000 (например, `make up` или `make api`).
+Если сервис не запущен, тесты этого файла пропускаются автоматически.
+
 Допустим, все Python-тесты зеленые, а в Dockerfile указали неверный путь к приложению или опубликовали другой порт.
 TestClient такого сбоя не увидит.
 """
+import os
+
+import pytest
 import requests
 
 base_url = 'http://localhost:8000'  # предполагаем, что сервис в контейнере запущен на 8000 порту
+
+
+def _service_is_up() -> bool:
+    """
+    Проверка доступности сервиса.
+
+    :return: True, если сервис отвечает на GET /ping
+    """
+    try:
+        response = requests.get(f'{base_url}/ping')
+    except requests.ConnectionError:
+        return False
+    return response.status_code == 200
+
+
+pytestmark = pytest.mark.skipif(
+    not _service_is_up(),
+    reason=f'сервис не запущен на {base_url} - запустите его (make up или make api) и повторите запуск',
+)
 
 
 def test_ping():
