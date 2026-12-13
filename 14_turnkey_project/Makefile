@@ -38,3 +38,6 @@ ps:
 	docker ps
 images:
 	docker image ls
+
+locust:
+	uv run locust -f load_tests/locustfile.py
